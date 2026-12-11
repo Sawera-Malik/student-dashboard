@@ -1,0 +1,12 @@
+FINAL SUBMISSION CHECKLIST
+
+[ ] Open index.html and test all features.
+[ ] Test desktop, tablet and mobile layouts.
+[ ] Capture genuine screenshots and save them in screenshots/.
+[ ] Replace the GitHub repository URL in the PDF and README if needed.
+[ ] Initialize Git and make multiple meaningful commits.
+[ ] Create a PUBLIC GitHub repository and push the project.
+[ ] Enable GitHub Pages from main branch / root folder.
+[ ] Open the live URL in an incognito/private window.
+[ ] Test images, links, search, filters, add/edit/delete and Local Storage.
+[ ] Submit ONE required option (PDF, Google Drive link, or GitHub repository link).

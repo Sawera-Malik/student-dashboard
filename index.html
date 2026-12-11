@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive student management dashboard built with HTML, CSS and JavaScript.">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">S</span><span>Student<span class="brand-light">Desk</span></span></div>
+      <p class="nav-label">WORKSPACE</p>
+      <a class="nav-link active" href="#dashboard"><span>▦</span> Dashboard</a>
+      <a class="nav-link" href="#students"><span>♙</span> Students</a>
+      <div class="sidebar-note">
+        <div class="note-icon">✓</div>
+        <strong>Stay organized</strong>
+        <p>Manage student records in one simple place.</p>
+      </div>
+      <div class="sidebar-footer">StudentDesk <span>v1.0</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Toggle navigation">☰</button>
+        <div><p class="eyebrow">OVERVIEW</p><h1>Student dashboard</h1></div>
+        <div class="topbar-right"><span class="today-label" id="todayLabel"></span><div class="avatar">SM</div></div>
+      </header>
+
+      <section id="dashboard" class="welcome-row">
+        <div><h2>Welcome back!</h2><p>Here is a quick overview of your student records.</p></div>
+        <button class="primary-button" id="addStudentTop">＋ Add student</button>
+      </section>
+
+      <section class="stats-grid" aria-label="Student statistics">
+        <article class="stat-card"><div class="stat-top"><span>Total students</span><span class="stat-icon blue">♙</span></div><strong id="totalCount">0</strong><small>Registered records</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Passed</span><span class="stat-icon green">✓</span></div><strong id="passedCount">0</strong><small>Marks 50 or above</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Needs improvement</span><span class="stat-icon orange">↗</span></div><strong id="failedCount">0</strong><small>Marks below 50</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Average marks</span><span class="stat-icon purple">％</span></div><strong id="averageMarks">0%</strong><small>Class performance</small></article>
+      </section>
+
+      <section class="panel" id="students">
+        <div class="panel-heading">
+          <div><h2>Student records</h2><p>View, search, filter and manage students.</p></div>
+          <button class="primary-button desktop-add" id="addStudent">＋ Add student</button>
+        </div>
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input type="search" id="searchInput" placeholder="Search by name or email..." aria-label="Search students"></label>
+          <select id="statusFilter" aria-label="Filter by result"><option value="all">All results</option><option value="pass">Passed</option><option value="fail">Needs improvement</option></select>
+          <select id="sortSelect" aria-label="Sort students"><option value="newest">Recently added</option><option value="name">Name: A to Z</option><option value="marks">Marks: high to low</option></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>STUDENT</th><th>EMAIL</th><th>COURSE</th><th>MARKS</th><th>RESULT</th><th>ACTIONS</th></tr></thead>
+            <tbody id="studentTableBody"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState"><div>♙</div><strong>No students found</strong><p>Add a student or change your search/filter.</p></div>
+        </div>
+        <div class="panel-footer"><span id="recordSummary">Showing 0 records</span><span>Pass mark: 50%</span></div>
+      </section>
+      <footer class="page-footer">StudentDesk · Built with HTML, CSS and JavaScript</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><p class="eyebrow">STUDENT DETAILS</p><h2 id="modalTitle">Add new student</h2></div><button class="close-button" id="closeModal" aria-label="Close">×</button></div>
+      <form id="studentForm">
+        <input type="hidden" id="studentId">
+        <label>Full name<input id="studentName" type="text" placeholder="e.g. Ayesha Khan" required maxlength="60"></label>
+        <label>Email address<input id="studentEmail" type="email" placeholder="name@example.com" required></label>
+        <div class="form-row">
+          <label>Course<input id="studentCourse" type="text" placeholder="e.g. BS Computer Science" required maxlength="60"></label>
+          <label>Marks (0–100)<input id="studentMarks" type="number" min="0" max="100" placeholder="e.g. 85" required></label>
+        </div>
+        <p class="form-error" id="formError" role="alert"></p>
+        <div class="modal-actions"><button type="button" class="secondary-button" id="cancelModal">Cancel</button><button class="primary-button" type="submit" id="saveButton">Save student</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>

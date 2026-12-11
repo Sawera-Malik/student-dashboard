@@ -1,0 +1,9 @@
+Add genuine screenshots after opening index.html in your browser.
+
+Recommended screenshots:
+1. dashboard-desktop.png - full dashboard on a desktop/laptop
+2. add-student-form.png - the Add Student form open
+3. search-filter.png - records after using search or filter
+4. mobile-view.png - website displayed at a mobile viewport
+
+Do not submit this instruction file as a screenshot. Capture your own running project using your computer's screenshot tool, then save the images in this folder.
